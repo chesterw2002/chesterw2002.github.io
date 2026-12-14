@@ -1,0 +1,933 @@
+@import "./bootstrap.min.css";
+
+:root {
+  --font-display: "Cormorant Garamond", Garamond, Georgia, serif;
+  --font-sans: "EB Garamond", Garamond, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Uniform spacing
+  Variables: --space-shell-gap (page grid gap), --space-card-pad (card inner padding),
+  --space-bar-x (titlebar horizontal padding), --space-bar-y (titlebar vertical padding). */
+  --space-shell-gap: 1.5rem;
+  --space-card-pad: 1.5rem;
+  --space-bar-x: 1.5rem;
+  --space-bar-y: 0.85rem;
+
+  --bs-body-bg: #ffffff;
+  --bs-body-color: #000000;
+  --bs-body-font-family: var(--font-sans);
+  --bs-body-font-size: 1rem;
+  --bs-body-line-height: 1.6;
+  --bs-card-bg: #ffffff;
+  --bs-card-color: #000000;
+  --bs-list-group-bg: #ffffff;
+  --bs-list-group-color: #000000;
+  --bs-primary: #000000;
+  --bs-primary-rgb: 0, 0, 0;
+  --bs-secondary: #3f3f46;
+  --bs-link-color: #000000;
+  --bs-link-hover-color: #27272a;
+  --bs-border-color: #d4d4d8;
+  --bs-border-radius: 0px;
+  --bs-border-radius-sm: 0px;
+  --bs-border-radius-lg: 0px;
+  --bs-card-border-radius: 0px;
+  --bs-card-inner-border-radius: 0px;
+}
+
+@media (max-width: 575.98px) {
+  :root {
+    --space-card-pad: 1.125rem;
+    --space-bar-x: 1.125rem;
+    --space-bar-y: 0.75rem;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Base typography & backdrop
+Tags: <html> (root HTML document), <body> (page body). */
+html {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  scroll-behavior: smooth;
+  color: #000000;
+  background-color: #7C7C7C;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #000000;
+  background-color: #7C7C7C;
+  margin: 0;
+  overflow-x: clip;
+}
+
+/* Prevent any enlarged text from going out of bounds
+Tags: <h1> (main page heading), <h2> (section heading), <h3> (sub-heading), <h4> (fourth-level heading),
+<h5> (fifth-level heading), <h6> (sixth-level heading), <p> (body paragraph), <li> (list item), <a> (hyperlink),
+<span> (styling hook), <label> (accessible input label), <blockquote> (quoted text block).
+Classes: .y2k-window (bordered window frame with shadow), .card-header (top card titlebar),
+.card-body (padded main card content), .card-footer (padded bottom card area), .list-group-item (padded list row),
+.row (horizontal grid row), .d-flex (enables Flexbox layout), .card-title (card heading styling),
+.card-text (card body paragraph spacing), .navbar-brand (site name in navbar), .modal-title (modal heading),
+.font-mono (JetBrains Mono font), .tabular-nums (aligns numbers vertically). */
+.y2k-window,
+.y2k-window .card-header,
+.y2k-window .card-body,
+.y2k-window .card-footer,
+.y2k-window .list-group-item,
+.row > [class*="col-"],
+.d-flex > * {
+  min-width: 0;
+}
+
+h1, h2, h3, h4, h5, h6,
+p, li, a, span, label, blockquote,
+.card-title, .card-text, .navbar-brand, .modal-title {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Consistent numbering for lists and steps
+Classes: .num-prefix (aligned number prefix for headings), .dash-list-item (grid row for a dashed list item),
+.list-group-item (padded list row), .dash-list-row (list group row with a dash marker),
+.dash-list-marker (bold dash bullet marker). */
+.num-prefix {
+  display: inline-block;
+  min-width: 1.45em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dash-list-item {
+  display: grid;
+  grid-template-columns: 1em minmax(0, 1fr);
+  column-gap: 0.5rem;
+  align-items: baseline;
+  margin-bottom: 0.65rem;
+}
+
+.dash-list-item:last-child {
+  margin-bottom: 0;
+}
+
+.list-group-item.dash-list-row {
+  display: grid;
+  grid-template-columns: 1em minmax(0, 1fr);
+  column-gap: 0.5rem;
+  align-items: baseline;
+}
+
+.dash-list-marker {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Italic serif heading scaled for accessibility
+Tags: <h1> (main page heading), <h2> (section heading), <h3> (sub-heading), <h4> (fourth-level heading),
+<h5> (fifth-level heading), <h6> (sixth-level heading).
+Classes: .font-display (italic Cormorant Garamond font), .card-title (card heading styling),
+.navbar-brand (site name in navbar), .modal-title (modal heading), .h1 (extra-large heading scale), .h2 (large heading scale),
+.h3 (medium-large heading scale), .h4 (medium heading scale), .h5 (small heading scale), .blockquote (styled quote text),
+.y2k-navbar (navbar surface and padding), .y2k-titlebar (primary card titlebar), .y2k-titlebar-dark (secondary card titlebar). */
+h1, h2, h3, h4, h5, h6,
+.font-display,
+.card-title,
+.navbar-brand,
+.modal-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+
+h1, .h1, h1.h2 {
+  font-size: clamp(2.1rem, 3.6vw, 2.95rem);
+  line-height: 1.15;
+}
+
+h2, .h2 {
+  font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+  line-height: 1.2;
+}
+
+h3, .h3, .h4, h2.h4 {
+  font-size: clamp(1.45rem, 2.1vw, 1.85rem);
+  line-height: 1.25;
+}
+
+.h5, h3.h5 {
+  font-size: clamp(1.28rem, 1.7vw, 1.55rem);
+  line-height: 1.3;
+}
+
+.blockquote {
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  line-height: 1.35;
+}
+
+.y2k-navbar .navbar-brand {
+  font-size: clamp(1.45rem, 2vw, 1.75rem);
+}
+
+.y2k-titlebar > .font-display,
+.y2k-titlebar-dark > .font-display {
+  font-size: clamp(1.2rem, 1.6vw, 1.4rem);
+  line-height: 1.25;
+}
+
+:focus-visible {
+  outline: 3px solid #000000;
+  outline-offset: 2px;
+}
+
+/* Y2K Bootstrap container
+Classes: .y2k-container (caps layout width at 1240px). */
+.y2k-container {
+  max-width: 1240px;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Y2K Bootstrap card / window
+Classes: .y2k-window (bordered window frame with shadow). */
+.y2k-window {
+  background-color: #ffffff;
+  color: #000000;
+  border: 2px solid #18181b;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow:
+    inset 1px 1px 0 #ffffff,
+    inset -1px -1px 0 #d4d4d8,
+    4px 4px 0 rgba(9, 9, 11, 0.55);
+}
+
+/* Uniform internal padding
+Classes: .y2k-window (bordered window frame with shadow), .card-header (top card titlebar),
+.card-body (padded main card content), .card-footer (padded bottom card area), .list-group (vertical bordered list),
+.list-group-item (padded list row), .y2k-footer-card (compact padded footer card). */
+.y2k-window > .card-header {
+  padding: var(--space-bar-y) var(--space-bar-x);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.y2k-window > .card-body {
+  padding: var(--space-card-pad);
+}
+
+.y2k-window > .card-footer {
+  padding: var(--space-card-pad);
+}
+
+.y2k-window > .list-group > .list-group-item {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #d4d4d8;
+  padding: var(--space-card-pad);
+}
+
+.y2k-footer-card {
+  padding: var(--space-bar-y) var(--space-bar-x);
+}
+
+/* Y2K monochrome title bars
+Classes: .y2k-titlebar (primary card titlebar), .y2k-titlebar-dark (secondary card titlebar). */
+.y2k-titlebar {
+  background-color: #18181b;
+  border-bottom: 2px solid #09090b;
+  border-radius: 0;
+  color: #ffffff;
+}
+
+.y2k-titlebar-dark {
+  background-color: #27272a;
+  border-bottom: 2px solid #09090b;
+  border-radius: 0;
+  color: #f4f4f5;
+}
+
+/* Y2K Bootstrap button override
+Classes: .y2k-btn (monochrome Y2K button), .y2k-btn-dark (solid dark button variant), .y2k-btn-light (white button variant),
+.y2k-btn-muted (light gray button variant). */
+.y2k-btn {
+  border: 2px solid #18181b;
+  border-radius: 0;
+  padding: 0.45rem 0.85rem;
+  line-height: 1.35;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: break-word;
+  max-width: 100%;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.7),
+    inset -1px -1px 0 rgba(24, 24, 27, 0.2),
+    2px 2px 0 #18181b;
+  transition: transform 100ms ease, background-color 150ms ease, color 150ms ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.y2k-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow:
+    inset 1px 1px 0 rgba(24, 24, 27, 0.25),
+    1px 1px 0 #18181b;
+}
+
+.y2k-btn-dark {
+  background-color: #18181b;
+  color: #ffffff;
+}
+
+.y2k-btn-dark:hover,
+.y2k-btn-dark:focus-visible {
+  background-color: #27272a;
+  color: #ffffff;
+}
+
+.y2k-btn-light {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.y2k-btn-light:hover,
+.y2k-btn-light:focus-visible {
+  background-color: #e4e4e7;
+  color: #000000;
+}
+
+.y2k-btn-muted {
+  background-color: #f4f4f5;
+  color: #000000;
+}
+
+.y2k-btn-muted:hover,
+.y2k-btn-muted:focus-visible {
+  background-color: #e4e4e7;
+  color: #000000;
+}
+
+/* Y2K textboxes & inset panels
+Classes: .y2k-inset (bordered inset box), .form-control (styled form text input), .form-select (styled dropdown select menu). */
+.y2k-inset,
+.form-control,
+.form-select {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #52525b;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 #d4d4d8;
+  font-size: 1rem;
+  max-width: 100%;
+}
+
+.y2k-inset::placeholder,
+.form-control::placeholder {
+  color: #52525b;
+  opacity: 1;
+}
+
+.y2k-inset:focus,
+.form-control:focus,
+.form-select:focus {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #000000;
+  box-shadow: inset 1px 1px 0 #d4d4d8, 0 0 0 2px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Sub-navigation hyperlinks
+Classes: .y2k-subnav (horizontal sub-navigation list). */
+.y2k-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+/* Images
+Classes: .y2k-media-frame (bordered media container), .y2k-img-mono (cropped monochrome image),
+.y2k-img-mono-contain (uncropped monochrome image). */
+.y2k-media-frame {
+  border: 2px solid #18181b;
+  background-color: #f4f4f5;
+  overflow: hidden;
+}
+
+.y2k-img-mono {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.06);
+  display: block;
+}
+
+.y2k-img-mono-contain {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(100%);
+  display: block;
+}
+
+/* Navbar
+Classes: .y2k-navbar (navbar surface and padding), .navbar-brand (site name in navbar), .navbar-nav (group of navigation links),
+.nav-link (styled navigation link), .active (highlights the active navbar link),
+.nav-toggle-input (hidden checkbox for mobile menu toggle), .navbar-toggler (mobile menu button),
+.navbar-collapse (collapsible mobile menu panel). */
+.y2k-navbar {
+  background-color: #f4f4f5;
+  padding: var(--space-bar-y) var(--space-bar-x);
+}
+
+.y2k-navbar .navbar-brand {
+  white-space: normal;
+  line-height: 1.2;
+}
+
+.y2k-navbar .navbar-nav {
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 992px) {
+  .y2k-navbar .navbar-nav {
+    gap: 0.35rem 1.15rem;
+  }
+}
+
+.y2k-navbar .nav-link {
+  color: #27272a;
+  font-weight: 600;
+  white-space: normal;
+}
+
+.y2k-navbar .nav-link:hover,
+.y2k-navbar .nav-link.active {
+  color: #000000;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.nav-toggle-input:focus-visible + .navbar-toggler {
+  outline: 3px solid #000000;
+  outline-offset: 2px;
+}
+
+@media (max-width: 991.98px) {
+  .y2k-navbar .navbar-collapse {
+    display: none;
+    width: 100%;
+  }
+
+  .nav-toggle-input:checked ~ .navbar-collapse {
+    display: block;
+  }
+}
+
+/* Sidebar Directory
+Classes: .sidebar-primary-link (top-level section link in sidebar),
+.is-section (highlights the active parent section in sidebar), .is-active (highlights the currently open sidebar page),
+.sidebar-sub-list (nested sidebar link list), .sidebar-sub-link (child page link in sidebar). */
+.sidebar-primary-link {
+  display: block;
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #000000;
+  text-decoration: none;
+  line-height: 1.3;
+}
+
+.sidebar-primary-link:hover {
+  background-color: #f4f4f5;
+  color: #000000;
+}
+
+.sidebar-primary-link.is-section {
+  background-color: #e4e4e7;
+  color: #000000;
+}
+
+.sidebar-primary-link.is-active {
+  background-color: #18181b;
+  color: #ffffff;
+}
+
+.sidebar-sub-list {
+  list-style: none;
+  margin: 0.35rem 0 0 0.5rem;
+  padding: 0 0 0 0.75rem;
+  border-left: 1px solid #d4d4d8;
+}
+
+.sidebar-sub-link {
+  display: block;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: #27272a;
+  text-decoration: none;
+}
+
+.sidebar-sub-link:hover {
+  background-color: #f4f4f5;
+  color: #000000;
+}
+
+.sidebar-sub-link.is-active {
+  background-color: #e4e4e7;
+  font-weight: 700;
+  color: #000000;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Utility muted text
+Classes: .text-muted-mono (muted secondary text), .bg-header-strip (light gray header strip background). */
+.text-muted-mono {
+  color: #3f3f46;
+}
+
+.bg-header-strip {
+  background-color: #f4f4f5;
+}
+
+/* Responsive Grid Cell Borders
+Classes: .stats-grid-cell (grid cell with divider borders), .meta-cell (padded metadata cell),
+.meta-cell-bordered (metadata cell with divider border). */
+.stats-grid-cell {
+  padding: var(--space-card-pad);
+  border-bottom: 1px solid #d4d4d8;
+}
+
+.stats-grid-cell:last-child {
+  border-bottom: 0;
+}
+
+@media (min-width: 576px) {
+  .stats-grid-cell {
+    border-bottom: 0;
+  }
+
+  .stats-grid-cell:nth-child(odd) {
+    border-right: 1px solid #d4d4d8;
+  }
+
+  .stats-grid-cell:nth-child(-n + 2) {
+    border-bottom: 1px solid #d4d4d8;
+  }
+}
+
+.meta-cell {
+  padding: var(--space-card-pad);
+}
+
+.meta-cell-bordered {
+  border-bottom: 1px solid #d4d4d8;
+}
+
+@media (min-width: 768px) {
+  .meta-cell-bordered {
+    border-bottom: 0;
+    border-right: 1px solid #d4d4d8;
+  }
+}
+
+/* CSS Carousel
+Classes: .css-carousel (CSS-only carousel layout), .carousel-item (individual slide),
+.carousel-radio-1 (radio input for slide 1), .carousel-inner (wrapper for carousel slides),
+.carousel-slide-1 (panel for slide 1), .carousel-radio-2 (radio input for slide 2), .carousel-slide-2 (panel for slide 2),
+.carousel-radio-3 (radio input for slide 3), .carousel-slide-3 (panel for slide 3),
+.carousel-indicators (row of slide indicators), .carousel-indicator-label (clickable slide bar),
+.carousel-footer (bottom bar with slide indicators and Prev/Next buttons), .ind-1 (indicator for slide 1),
+.ind-2 (indicator for slide 2), .ind-3 (indicator for slide 3), .carousel-nav-group (slide counter and Prev/Next buttons),
+.nav-for-1 (navigation controls for slide 1), .nav-for-2 (navigation controls for slide 2),
+.nav-for-3 (navigation controls for slide 3), .carousel-radio (hidden carousel slide toggle). */
+.css-carousel .carousel-item {
+  display: none;
+}
+
+.css-carousel .carousel-radio-1:checked ~ .carousel-inner .carousel-slide-1,
+.css-carousel .carousel-radio-2:checked ~ .carousel-inner .carousel-slide-2,
+.css-carousel .carousel-radio-3:checked ~ .carousel-inner .carousel-slide-3 {
+  display: block;
+}
+
+.css-carousel .carousel-indicators {
+  position: static;
+  margin: 0;
+  gap: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.css-carousel .carousel-indicator-label {
+  display: inline-block;
+  width: 28px;
+  height: 12px;
+  border: 1px solid #18181b;
+  background-color: #d4d4d8;
+  cursor: pointer;
+}
+
+.css-carousel .carousel-radio-1:checked ~ .carousel-footer .ind-1,
+.css-carousel .carousel-radio-2:checked ~ .carousel-footer .ind-2,
+.css-carousel .carousel-radio-3:checked ~ .carousel-footer .ind-3 {
+  background-color: #18181b;
+}
+
+.css-carousel .carousel-nav-group {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.css-carousel .carousel-radio-1:checked ~ .carousel-footer .nav-for-1,
+.css-carousel .carousel-radio-2:checked ~ .carousel-footer .nav-for-2,
+.css-carousel .carousel-radio-3:checked ~ .carousel-footer .nav-for-3 {
+  display: flex;
+}
+
+.css-carousel .carousel-radio:focus-visible ~ .carousel-footer {
+  outline: 2px dashed #000000;
+  outline-offset: 4px;
+}
+
+/* CSS Modal
+Classes: .y2k-css-modal (overlay modal shown via CSS :target), .modal-dialog (centered modal wrapper),
+.modal-header (top modal titlebar), .modal-body (main modal content area), .modal-footer (bottom modal action bar). */
+.y2k-css-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1055;
+  background-color: rgba(0, 0, 0, 0.8);
+  padding: 1rem;
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.y2k-css-modal:target {
+  display: flex;
+}
+
+.y2k-css-modal .modal-dialog {
+  width: 100%;
+  max-width: 960px;
+  margin: auto;
+}
+
+.y2k-css-modal .modal-header {
+  padding: var(--space-bar-y) var(--space-bar-x);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.y2k-css-modal .modal-body {
+  padding: var(--space-card-pad);
+}
+
+.y2k-css-modal .modal-footer {
+  padding: var(--space-card-pad);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* CSS Accessibility Controls
+Tags: <label> (accessible input label).
+Classes: .a11y-toggle-label (toggle button label), .a11y-scale-label (text-size button label),
+.a11y-input (hidden accessibility input), .a11y-state-on (ON label when checked), .a11y-state-off (OFF label when unchecked). */
+.a11y-toggle-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.5rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  background-color: #ffffff;
+  color: #000000;
+  text-align: left;
+}
+
+.a11y-scale-label {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 0.45rem 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.a11y-input:focus-visible + label {
+  outline: 3px solid #000000;
+  outline-offset: 2px;
+}
+
+.a11y-input:checked + .a11y-scale-label,
+.a11y-input:checked + .a11y-toggle-label {
+  background-color: #18181b;
+  color: #ffffff;
+}
+
+.a11y-state-on {
+  display: none;
+}
+
+.a11y-input:checked + .a11y-toggle-label .a11y-state-off {
+  display: none;
+}
+
+.a11y-input:checked + .a11y-toggle-label .a11y-state-on {
+  display: inline;
+}
+
+/* Text Scale Accessibility Rules
+Tags: <html> (root HTML document). */
+html:has(#a11y-text-lg:checked),
+html[data-a11y-text="lg"] {
+  font-size: 20px;
+}
+
+html:has(#a11y-text-xl:checked),
+html[data-a11y-text="xl"] {
+  font-size: 22px;
+}
+
+/* Plain Sans Mode
+Tags: <html> (root HTML document), <body> (page body), <h1> (main page heading), <h2> (section heading), <h3> (sub-heading),
+<h4> (fourth-level heading), <h5> (fifth-level heading), <h6> (sixth-level heading).
+Classes: .font-display (italic Cormorant Garamond font), .card-title (card heading styling),
+.navbar-brand (site name in navbar), .modal-title (modal heading), .sidebar-primary-link (top-level section link in sidebar),
+.h1 (extra-large heading scale), .h2 (large heading scale), .h3 (medium-large heading scale), .h4 (medium heading scale),
+.h5 (small heading scale), .blockquote (styled quote text), .y2k-titlebar (primary card titlebar),
+.y2k-titlebar-dark (secondary card titlebar). */
+html:has(#a11y-sans:checked),
+html:has(#a11y-sans:checked) body,
+html:has(#a11y-sans:checked) h1,
+html:has(#a11y-sans:checked) h2,
+html:has(#a11y-sans:checked) h3,
+html:has(#a11y-sans:checked) h4,
+html:has(#a11y-sans:checked) h5,
+html:has(#a11y-sans:checked) h6,
+html:has(#a11y-sans:checked) .font-display,
+html:has(#a11y-sans:checked) .card-title,
+html:has(#a11y-sans:checked) .navbar-brand,
+html:has(#a11y-sans:checked) .modal-title,
+html:has(#a11y-sans:checked) .sidebar-primary-link,
+html[data-a11y-sans="true"],
+html[data-a11y-sans="true"] body,
+html[data-a11y-sans="true"] h1,
+html[data-a11y-sans="true"] h2,
+html[data-a11y-sans="true"] h3,
+html[data-a11y-sans="true"] h4,
+html[data-a11y-sans="true"] h5,
+html[data-a11y-sans="true"] h6,
+html[data-a11y-sans="true"] .font-display,
+html[data-a11y-sans="true"] .card-title,
+html[data-a11y-sans="true"] .navbar-brand,
+html[data-a11y-sans="true"] .modal-title,
+html[data-a11y-sans="true"] .sidebar-primary-link {
+  font-family: Verdana, Tahoma, Arial, system-ui, sans-serif;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+html:has(#a11y-sans:checked) h1,
+html:has(#a11y-sans:checked) .h1,
+html:has(#a11y-sans:checked) h1.h2,
+html[data-a11y-sans="true"] h1,
+html[data-a11y-sans="true"] .h1,
+html[data-a11y-sans="true"] h1.h2 {
+  font-size: clamp(1.65rem, 2.7vw, 2.25rem);
+}
+
+html:has(#a11y-sans:checked) h2,
+html:has(#a11y-sans:checked) .h2,
+html[data-a11y-sans="true"] h2,
+html[data-a11y-sans="true"] .h2 {
+  font-size: clamp(1.38rem, 2.2vw, 1.85rem);
+}
+
+html:has(#a11y-sans:checked) h3,
+html:has(#a11y-sans:checked) .h3,
+html:has(#a11y-sans:checked) .h4,
+html:has(#a11y-sans:checked) h2.h4,
+html[data-a11y-sans="true"] h3,
+html[data-a11y-sans="true"] .h3,
+html[data-a11y-sans="true"] .h4,
+html[data-a11y-sans="true"] h2.h4 {
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+}
+
+html:has(#a11y-sans:checked) .h5,
+html:has(#a11y-sans:checked) h3.h5,
+html[data-a11y-sans="true"] .h5,
+html[data-a11y-sans="true"] h3.h5 {
+  font-size: clamp(1.1rem, 1.45vw, 1.32rem);
+}
+
+html:has(#a11y-sans:checked) .blockquote,
+html[data-a11y-sans="true"] .blockquote {
+  font-size: clamp(1.18rem, 1.8vw, 1.48rem);
+}
+
+html:has(#a11y-sans:checked) .y2k-titlebar > .font-display,
+html:has(#a11y-sans:checked) .y2k-titlebar-dark > .font-display,
+html[data-a11y-sans="true"] .y2k-titlebar > .font-display,
+html[data-a11y-sans="true"] .y2k-titlebar-dark > .font-display {
+  font-size: clamp(1.08rem, 1.4vw, 1.22rem);
+}
+
+/* Progress Bars
+Tags: <html> (root HTML document).
+Classes: .y2k-progress (monochrome bordered progress track), .y2k-progress-bar (solid dark progress fill),
+.progress-w-35 (35% progress bar width), .progress-w-45 (45% progress bar width), .progress-w-65 (65% progress bar width),
+.progress-w-75 (75% progress bar width), .y2k-titlebar-heading (italic serif titlebar heading). */
+.y2k-progress {
+  height: auto;
+  min-height: 1.85rem;
+  background-color: #f4f4f5;
+  border: 2px solid #18181b;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 #d4d4d8;
+}
+
+.y2k-progress-bar {
+  background-color: #18181b;
+  color: #ffffff;
+  border-radius: 0;
+  padding: 0.25rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-w-35 {
+  width: 35%;
+}
+
+.progress-w-45 {
+  width: 45%;
+}
+
+.progress-w-65 {
+  width: 65%;
+}
+
+.progress-w-75 {
+  width: 75%;
+}
+
+.y2k-titlebar-heading {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 1.6vw, 1.4rem);
+  line-height: 1.25;
+  font-weight: 700;
+  margin: 0;
+  color: inherit;
+}
+
+html:has(#a11y-sans:checked) .y2k-titlebar-heading,
+html[data-a11y-sans="true"] .y2k-titlebar-heading {
+  font-family: Verdana, Tahoma, Arial, system-ui, sans-serif;
+  font-style: normal;
+  font-size: clamp(1.08rem, 1.4vw, 1.22rem);
+}
+
+/* High Contrast Mode
+Tags: <html> (root HTML document), <body> (page body), <a> (hyperlink).
+Classes: .y2k-window (bordered window frame with shadow), .y2k-progress (monochrome bordered progress track),
+.y2k-progress-bar (solid dark progress fill), .text-muted-mono (muted secondary text), .y2k-btn (monochrome Y2K button). */
+html:has(#a11y-contrast:checked),
+html:has(#a11y-contrast:checked) body,
+html[data-a11y-contrast="true"],
+html[data-a11y-contrast="true"] body {
+  background-color: #18181b;
+}
+
+html:has(#a11y-contrast:checked) .y2k-window,
+html[data-a11y-contrast="true"] .y2k-window {
+  border: 3px solid #000000;
+  box-shadow: 5px 5px 0 #000000;
+}
+
+html:has(#a11y-contrast:checked) .y2k-progress,
+html[data-a11y-contrast="true"] .y2k-progress {
+  border: 3px solid #000000;
+  background-color: #ffffff;
+}
+
+html:has(#a11y-contrast:checked) .y2k-progress-bar,
+html[data-a11y-contrast="true"] .y2k-progress-bar {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+html:has(#a11y-contrast:checked) .text-muted-mono,
+html[data-a11y-contrast="true"] .text-muted-mono {
+  color: #000000;
+}
+
+html:has(#a11y-contrast:checked) a:not(.y2k-btn),
+html[data-a11y-contrast="true"] a:not(.y2k-btn) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
