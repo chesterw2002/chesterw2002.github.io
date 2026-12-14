@@ -1,1 +1,742 @@
-Hello world wk5 class.
+<! doctype html>
+<html lang="en">
+	<head>
+    <!-- Metadata
+    Tags: <head> (metadata and asset links), <meta> (UTF-8 encoding and mobile viewport), <title> (browser tab title). -->
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Home - Chenghao Wen</title>
+
+    <!-- Google Fonts
+    Tags: <link> (external font or stylesheet link). -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    	<link
+      	href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      	rel="stylesheet"
+   		 />
+
+    <!-- Boostrap Stylesheet & JavaScript Accessibility Helper
+    Tags: <link> (external font or stylesheet link), <script> (JavaScript loader), <body> (page body), <div> (layout container).
+    Classes: .min-vh-100 (matches full viewport height), .d-flex (enables Flexbox layout),
+    .flex-column (stacks flex items vertically). -->
+   		<link rel="stylesheet" type="text/css" href="./assets/css/styles.css">
+    <script src="./assets/js/accessibility.js"></script>
+   	</head>
+   	<body>
+   		<div class="min-vh-100 d-flex flex-column">
+
+      <!-- Top Header Bar
+      Tags: <header> (top banner), <div> (layout container), <nav> (navigation landmark), <a> (hyperlink).
+      Classes: .sticky-top (keeps banner fixed at top while scrolling), .pt-4 (large top padding),
+      .container (centered layout container), .y2k-container (caps layout width at 1240px), .navbar (navigation bar),
+      .navbar-expand-lg (expands navbar horizontally on desktop), .y2k-window (bordered window frame with shadow),
+      .y2k-navbar (navbar surface and padding), .container-fluid (full-width inner container),
+      .px-0 (removes horizontal padding), .gap-3 (medium flex gap), .navbar-brand (site name in navbar),
+      .fw-bold (bold font weight), .text-dark (dark text), .m-0 (removes outer margin), .py-1 (compact vertical padding). -->
+   		<header id="top" class="sticky-top pt-4">
+   			<div class="container y2k-container">
+        <nav aria-label="Primary Navigation" class="navbar navbar-expand-lg y2k-window y2k-navbar">
+          <div class="container-fluid px-0 gap-3">
+            <a href="./index.html" class="navbar-brand fw-bold text-dark m-0 py-1" aria-current="page">Chenghao Wen</a>
+
+            <!-- CSS Mobile Menu
+            Tags: <input> (form or toggle input), <label> (accessible input label).
+            Classes: .nav-toggle-input (hidden checkbox for mobile menu toggle),
+            .visually-hidden (hides element visually while keeping it accessible), .navbar-toggler (mobile menu button),
+            .y2k-btn (monochrome Y2K button), .y2k-btn-light (white button variant),
+            .d-lg-none (hides element on desktop and larger screens). -->
+            <input type="checkbox" id="nav-toggle" class="nav-toggle-input visually-hidden" />
+            <label for="nav-toggle" class="navbar-toggler y2k-btn y2k-btn-light d-lg-none" aria-label="Toggle navigation menu">
+              Menu
+            </label>
+
+            <!-- Collapsible Navigation Bar
+            Tags: <div> (layout container), <ul> (navigation or content list), <li> (list item), <a> (hyperlink).
+            Classes: .collapse (collapsible panel hidden until toggled), .navbar-collapse (collapsible mobile menu panel),
+            .navbar-nav (group of navigation links), .mx-lg-auto (horizontally centers element on desktop),
+            .my-2 (small vertical margin), .my-lg-0 (removes vertical margin on desktop), .nav-item (navigation list item),
+            .nav-link (styled navigation link), .px-2 (small horizontal padding), .py-1 (compact vertical padding),
+            .d-flex (enables Flexbox layout), .align-items-center (vertically centers items), .mt-2 (small top margin),
+            .mt-lg-0 (removes top margin on desktop), .btn (base button styling), .btn-sm (compact button size),
+            .y2k-btn (monochrome Y2K button), .fw-bold (bold font weight), .y2k-btn-light (white button variant). -->
+            <div class="collapse navbar-collapse" id="mainNavbarCollapse">
+              <ul class="navbar-nav mx-lg-auto my-2 my-lg-0">
+                
+                <li class="nav-item">
+                  <a href="./pages/profile/profile.html" class="nav-link px-2 py-1">Profile</a>
+                </li>
+                <li class="nav-item">
+                  <a href="./pages/experience/experience.html" class="nav-link px-2 py-1">Experience</a>
+                </li>
+                <li class="nav-item">
+                  <a href="./pages/projects/projects.html" class="nav-link px-2 py-1">Projects</a>
+                </li>
+                <li class="nav-item">
+                  <a href="./pages/skills/skills.html" class="nav-link px-2 py-1">Skills</a>
+                </li>
+              </ul>
+              <div class="d-flex align-items-center mt-2 mt-lg-0">
+                <a href="./pages/contact/contact.html" class="btn btn-sm y2k-btn fw-bold y2k-btn-light">Contact</a>
+              </div>
+
+              <!-- Mobile-Only Directory
+              Tags: <div> (layout container), <p> (body paragraph), <ul> (navigation or content list), <li> (list item),
+              <a> (hyperlink).
+              Classes: .d-lg-none (hides element on desktop and larger screens), .border-top (top divider border),
+              .border-secondary-subtle (subtle gray divider border), .mt-3 (medium top margin), .pt-3 (medium top padding),
+              .row (horizontal grid row), .g-2 (compact grid gutter spacing), .col-12 (full width on small screens),
+              .col-sm-6 (half width on small screens and up), .font-display (italic Cormorant Garamond font),
+              .fw-bold (bold font weight), .mb-1 (tiny bottom margin), .small (compact secondary text),
+              .list-unstyled (removes default list bullets and indentation), .mb-0 (removes bottom margin),
+              .d-block (full-width block element), .py-1 (compact vertical padding),
+              .text-decoration-none (removes link underline), .text-muted-mono (muted secondary text). -->
+              <div class="d-lg-none border-top border-secondary-subtle mt-3 pt-3">
+                <div class="row g-2">
+                  <div class="col-12 col-sm-6">
+                    <p class="font-display fw-bold mb-1 small">Profile</p>
+                    <ul class="list-unstyled mb-0">
+                        <li>
+                          <a href="./pages/profile/biography.html" class="d-block py-1 small text-decoration-none text-muted-mono">› Biography</a>
+                        </li>
+                        <li>
+                          <a href="./pages/profile/elevator-pitch.html" class="d-block py-1 small text-decoration-none text-muted-mono">› Elevator Pitch</a>
+                        </li>
+                    </ul>
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <p class="font-display fw-bold mb-1 small">Experience</p>
+                    <ul class="list-unstyled mb-0">
+                        <li>
+                          <a href="./pages/experience/education.html" class="d-block py-1 small text-decoration-none text-muted-mono">› Education History</a>
+                        </li>
+                        <li>
+                          <a href="./pages/experience/employment.html" class="d-block py-1 small text-decoration-none text-muted-mono">› Employment History</a>
+                        </li>
+                        <li>
+                          <a href="./pages/experience/awards.html" class="d-block py-1 small text-decoration-none text-muted-mono">› Achievements &amp; Awards</a>
+                        </li>
+                    </ul>
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <p class="font-display fw-bold mb-1 small">Projects</p>
+                    <ul class="list-unstyled mb-0">
+                        <li>
+                          <a href="./pages/projects/case-study-one.html" class="d-block py-1 small text-decoration-none text-muted-mono">› Case Study One</a>
+                        </li>
+                        <li>
+                          <a href="./pages/projects/case-study-two.html" class="d-block py-1 small text-decoration-none text-muted-mono">› Case Study Two</a>
+                        </li>
+                        <li>
+                          <a href="./pages/projects/case-study-three.html" class="d-block py-1 small text-decoration-none text-muted-mono">› Case Study Three</a>
+                        </li>
+                    </ul>
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <p class="font-display fw-bold mb-1 small">Skills</p>
+                    <ul class="list-unstyled mb-0">
+                        <li>
+                          <a href="./pages/skills/technical.html" class="d-block py-1 small text-decoration-none text-muted-mono">› Technical Skills</a>
+                        </li>
+                        <li>
+                          <a href="./pages/skills/professional.html" class="d-block py-1 small text-decoration-none text-muted-mono">› Professional Skills</a>
+                        </li>
+                        <li>
+                          <a href="./pages/skills/leadership.html" class="d-block py-1 small text-decoration-none text-muted-mono">› Leadership Skills</a>
+                        </li>
+                    </ul>
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <p class="font-display fw-bold mb-1 small">Contact</p>
+                    <ul class="list-unstyled mb-0">
+                        <li>
+                          <a href="./pages/contact/email.html" class="d-block py-1 small text-decoration-none text-muted-mono">› Email</a>
+                        </li>
+                        <li>
+                          <a href="./pages/contact/social.html" class="d-block py-1 small text-decoration-none text-muted-mono">› Social Media</a>
+                        </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+     <!-- Bootstrap Grid
+     Tags: <div> (layout container).
+     Classes: .container (centered layout container), .y2k-container (caps layout width at 1240px),
+     .flex-grow-1 (expands element to fill remaining space), .pt-4 (large top padding), .row (horizontal grid row),
+     .g-4 (large grid gutter spacing), .align-items-start (aligns items to the top). -->
+          <div class="container y2k-container flex-grow-1 pt-4">
+        <div class="row g-4 align-items-start">
+
+          <!-- Sidebar Column
+          Tags: <div> (layout container), <aside> (sidebar landmark).
+          Classes: .col-12 (full width on small screens), .col-lg-4 (one-third sidebar width on desktop),
+          .order-2 (places column second on mobile and tablet), .order-lg-1 (places column first on desktop),
+          .d-flex (enables Flexbox layout), .flex-column (stacks flex items vertically), .gap-4 (large flex gap). -->
+          <div class="col-12 col-lg-4 order-2 order-lg-1">
+            <aside aria-label="Profile, Site Pages, and Accessibility" class="d-flex flex-column gap-4">
+
+                <!-- Profile Card
+                Tags: <section> (content window), <div> (layout container), <span> (styling hook), <img> (embedded image),
+                <h2> (section heading), <p> (body paragraph), <strong> (emphasized text), <a> (hyperlink).
+                Classes: .card (panel container), .y2k-window (bordered window frame with shadow),
+                .card-header (top card titlebar), .y2k-titlebar (primary card titlebar),
+                .font-display (italic Cormorant Garamond font), .fw-bold (bold font weight),
+                .card-body (padded main card content), .row (horizontal grid row), .g-3 (medium grid gutter spacing),
+                .align-items-start (aligns items to the top), .col-4 (one-third column width),
+                .col-sm-3 (quarter width on small screens and up), .col-lg-12 (full width on desktop),
+                .ratio (aspect-ratio container), .ratio-4x3 (locks container to 4:3 ratio),
+                .y2k-media-frame (bordered media container), .y2k-img-mono (cropped monochrome image),
+                .col-8 (two-thirds column width), .col-sm-9 (three-quarters width on small screens and up),
+                .card-title (card heading styling), .h4 (medium heading scale), .mb-1 (tiny bottom margin),
+                .card-text (card body paragraph spacing), .small (compact secondary text), .fw-medium (medium font weight),
+                .mb-2 (small bottom margin), .text-muted-mono (muted secondary text), .mb-0 (removes bottom margin),
+                .y2k-inset (bordered inset box), .p-3 (uniform inner padding), .mt-3 (medium top margin),
+                .mb-3 (medium bottom margin), .d-flex (enables Flexbox layout),
+                .flex-wrap (allows flex items to wrap onto new lines), .gap-2 (compact flex gap), .btn (base button styling),
+                .btn-sm (compact button size), .y2k-btn (monochrome Y2K button), .y2k-btn-dark (solid dark button variant),
+                .flex-fill (makes flex items share equal width), .y2k-btn-light (white button variant). -->
+
+            	              <section class="card y2k-window">
+                <div class="card-header y2k-titlebar">
+                  <span class="font-display fw-bold">This is me!</span>
+                </div>
+                <div class="card-body">
+                  <div class="row g-3 align-items-start">
+                    <div class="col-4 col-sm-3 col-lg-12">
+                      <div class="ratio ratio-4x3 y2k-media-frame">
+                        <img src="./assets/images/screwball.jpg" alt="Profile Picture" referrerpolicy="no-referrer" class="y2k-img-mono" />
+                      </div>
+                    </div>
+                    <div class="col-8 col-sm-9 col-lg-12">
+                      <h2 class="card-title h4 fw-bold mb-1">Chenghao Wen</h2>
+                      <p class="card-text small fw-medium mb-2">Thing Doer</p>
+                      <p class="small text-muted-mono mb-0">Montreal</p>
+                    </div>
+                  </div>
+                  <div class="y2k-inset p-3 small mt-3 mb-3">
+                    <p class="mb-1"><strong>Mood:</strong> High in the 90s</p>
+                    <p class="mb-0"><strong>Status:</strong> Sensational</p>
+                  </div>
+                  <div class="d-flex flex-wrap gap-2">
+                    <a href="./pages/contact/email.html" class="btn btn-sm y2k-btn y2k-btn-dark flex-fill fw-bold small">Message</a>
+                    <a href="./pages/profile/elevator-pitch.html" class="btn btn-sm y2k-btn y2k-btn-light flex-fill fw-bold small">Quick Pitch</a>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Site Directory Tree
+              Tags: <section> (content window), <div> (layout container), <span> (styling hook), <nav> (navigation landmark),
+              <a> (hyperlink), <ul> (navigation or content list), <li> (list item).
+              Classes: .card (panel container), .y2k-window (bordered window frame with shadow),
+              .card-header (top card titlebar), .y2k-titlebar-dark (secondary card titlebar),
+              .font-display (italic Cormorant Garamond font), .fw-bold (bold font weight),
+              .card-body (padded main card content), .d-flex (enables Flexbox layout),
+              .flex-column (stacks flex items vertically), .gap-2 (compact flex gap),
+              .sidebar-primary-link (top-level section link in sidebar),
+              .is-active (highlights the currently open sidebar page), .sidebar-sub-list (nested sidebar link list),
+              .sidebar-sub-link (child page link in sidebar). -->
+              <section class="card y2k-window">
+                <div class="card-header y2k-titlebar-dark">
+                  <span class="font-display fw-bold">Directory</span>
+                </div>
+                <nav aria-label="Sidebar Pages" class="card-body d-flex flex-column gap-2">
+              <div>
+                <a href="./index.html" class="sidebar-primary-link is-active" aria-current="page">Home</a>
+              </div>
+              <div>
+                <a href="./pages/profile/profile.html" class="sidebar-primary-link">Profile</a>
+                <ul class="sidebar-sub-list">
+                  <li>
+                    <a href="./pages/profile/biography.html" class="sidebar-sub-link"><span aria-hidden="true">› </span>Biography</a>
+                  </li>
+                  <li>
+                    <a href="./pages/profile/elevator-pitch.html" class="sidebar-sub-link"><span aria-hidden="true">› </span>Elevator Pitch</a>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <a href="./pages/experience/experience.html" class="sidebar-primary-link">Experience</a>
+                <ul class="sidebar-sub-list">
+                  <li>
+                    <a href="./pages/experience/education.html" class="sidebar-sub-link"><span aria-hidden="true">› </span>Education History</a>
+                  </li>
+                  <li>
+                    <a href="./pages/experience/employment.html" class="sidebar-sub-link"><span aria-hidden="true">› </span>Employment History</a>
+                  </li>
+                  <li>
+                    <a href="./pages/experience/awards.html" class="sidebar-sub-link"><span aria-hidden="true">› </span>Achievements &amp; Awards</a>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <a href="./pages/projects/projects.html" class="sidebar-primary-link">Projects</a>
+                <ul class="sidebar-sub-list">
+                  <li>
+                    <a href="./pages/projects/case-study-one.html" class="sidebar-sub-link"><span aria-hidden="true">› </span>Case Study One</a>
+                  </li>
+                  <li>
+                    <a href="./pages/projects/case-study-two.html" class="sidebar-sub-link"><span aria-hidden="true">› </span>Case Study Two</a>
+                  </li>
+                  <li>
+                    <a href="./pages/projects/case-study-three.html" class="sidebar-sub-link"><span aria-hidden="true">› </span>Case Study Three</a>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <a href="./pages/skills/skills.html" class="sidebar-primary-link">Skills</a>
+                <ul class="sidebar-sub-list">
+                  <li>
+                    <a href="./pages/skills/technical.html" class="sidebar-sub-link"><span aria-hidden="true">› </span>Technical Skills</a>
+                  </li>
+                  <li>
+                    <a href="./pages/skills/professional.html" class="sidebar-sub-link"><span aria-hidden="true">› </span>Professional Skills</a>
+                  </li>
+                  <li>
+                    <a href="./pages/skills/leadership.html" class="sidebar-sub-link"><span aria-hidden="true">› </span>Leadership Skills</a>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <a href="./pages/contact/contact.html" class="sidebar-primary-link">Contact</a>
+                <ul class="sidebar-sub-list">
+                  
+                  <li>
+                    <a href="./pages/contact/email.html" class="sidebar-sub-link"><span aria-hidden="true">› </span>Email</a>
+                  </li>
+                  <li>
+                    <a href="./pages/contact/social.html" class="sidebar-sub-link"><span aria-hidden="true">› </span>Social Media</a>
+                  </li>
+                </ul>
+              </div>
+                </nav>
+              </section>
+
+              <!-- Accessibility CSS
+              Tags: <section> (content window), <div> (layout container), <span> (styling hook).
+              Classes: .card (panel container), .y2k-window (bordered window frame with shadow),
+              .mb-5 (extra-large bottom margin), .card-header (top card titlebar), .y2k-titlebar-dark (secondary card titlebar),
+              .font-display (italic Cormorant Garamond font), .fw-bold (bold font weight),
+              .card-body (padded main card content), .d-flex (enables Flexbox layout),
+              .flex-column (stacks flex items vertically), .gap-3 (medium flex gap). -->
+              <section aria-label="Accessibility Display Options" class="card y2k-window mb-5">
+                <div class="card-header y2k-titlebar-dark">
+                  <span class="font-display fw-bold">Accessibility</span>
+                </div>
+                <div class="card-body d-flex flex-column gap-3">
+
+                  <!-- Text Size
+                  Tags: <div> (layout container), <span> (styling hook), <input> (form or toggle input),
+                  <label> (accessible input label).
+                  Classes: .d-block (full-width block element), .small (compact secondary text), .fw-bold (bold font weight),
+                  .mb-2 (small bottom margin), .row (horizontal grid row), .g-2 (compact grid gutter spacing),
+                  .col-4 (one-third column width), .a11y-input (hidden accessibility input),
+                  .visually-hidden (hides element visually while keeping it accessible), .y2k-btn (monochrome Y2K button),
+                  .a11y-scale-label (text-size button label). -->
+                  <div>
+                    <span id="text-size-label" class="d-block small fw-bold mb-2">Text Size</span>
+                    <div class="row g-2" role="group" aria-labelledby="text-size-label">
+                      <div class="col-4">
+                        <input type="radio" name="a11y-text-size" id="a11y-text-normal" class="a11y-input visually-hidden" checked />
+                        <label for="a11y-text-normal" class="y2k-btn a11y-scale-label" aria-label="Normal">A</label>
+                      </div>
+                      <div class="col-4">
+                        <input type="radio" name="a11y-text-size" id="a11y-text-lg" class="a11y-input visually-hidden" />
+                        <label for="a11y-text-lg" class="y2k-btn a11y-scale-label" aria-label="Large">A+</label>
+                      </div>
+                      <div class="col-4">
+                        <input type="radio" name="a11y-text-size" id="a11y-text-xl" class="a11y-input visually-hidden" />
+                        <label for="a11y-text-xl" class="y2k-btn a11y-scale-label" aria-label="Extra large">A++</label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Display Mode Toggles
+                  Tags: <div> (layout container), <input> (form or toggle input), <label> (accessible input label),
+                  <span> (styling hook).
+                  Classes: .d-flex (enables Flexbox layout), .flex-column (stacks flex items vertically),
+                  .gap-2 (compact flex gap), .border-top (top divider border),
+                  .border-secondary-subtle (subtle gray divider border), .pt-3 (medium top padding),
+                  .a11y-input (hidden accessibility input),
+                  .visually-hidden (hides element visually while keeping it accessible), .y2k-btn (monochrome Y2K button),
+                  .a11y-toggle-label (toggle button label), .font-mono (JetBrains Mono font),
+                  .a11y-state-off (OFF label when unchecked), .a11y-state-on (ON label when checked). -->
+                  <div class="d-flex flex-column gap-2 border-top border-secondary-subtle pt-3">
+                    <div>
+                      <input type="checkbox" id="a11y-contrast" class="a11y-input visually-hidden" />
+                      <label for="a11y-contrast" class="y2k-btn a11y-toggle-label">
+                        <span>High Contrast</span>
+                        <span class="font-mono"><span class="a11y-state-off">OFF</span><span class="a11y-state-on">ON</span></span>
+                      </label>
+                    </div>
+                    <div>
+                      <input type="checkbox" id="a11y-sans" class="a11y-input visually-hidden" />
+                      <label for="a11y-sans" class="y2k-btn a11y-toggle-label">
+                        <span>Plain Sans Font</span>
+                        <span class="font-mono"><span class="a11y-state-off">OFF</span><span class="a11y-state-on">ON</span></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </aside>
+          </div>
+
+          <!-- Main Content
+          Tags: <main> (primary page content).
+          Classes: .col-12 (full width on small screens), .col-lg-8 (two-thirds main content width on desktop),
+          .order-1 (places column first on mobile and tablet), .order-lg-2 (places column second on desktop),
+          .d-flex (enables Flexbox layout), .flex-column (stacks flex items vertically), .gap-4 (large flex gap). -->
+
+          <main id="main-content" tabindex="-1" class="col-12 col-lg-8 order-1 order-lg-2 d-flex flex-column gap-4">
+
+            <!-- Welcome Window
+            Tags: <section> (content window), <div> (layout container), <span> (styling hook), <h1> (main page heading),
+            <p> (body paragraph), <a> (hyperlink).
+            Classes: .card (panel container), .y2k-window (bordered window frame with shadow), .card-header (top card titlebar),
+            .y2k-titlebar (primary card titlebar), .font-display (italic Cormorant Garamond font), .fw-bold (bold font weight),
+            .card-body (padded main card content), .h2 (large heading scale), .mb-3 (medium bottom margin),
+            .mb-4 (large bottom margin), .d-flex (enables Flexbox layout),
+            .flex-wrap (allows flex items to wrap onto new lines), .gap-2 (compact flex gap), .btn (base button styling),
+            .btn-sm (compact button size), .y2k-btn (monochrome Y2K button), .y2k-btn-dark (solid dark button variant),
+            .small (compact secondary text), .y2k-btn-muted (light gray button variant). -->
+            <section class="card y2k-window">
+              <div class="card-header y2k-titlebar">
+                <span class="font-display fw-bold">Welcome</span>
+              </div>
+              <div class="card-body">
+                <div>
+                  <h1 class="h2 fw-bold mb-3">Insert some catchphrases here.</h1>
+                  <p class="mb-4">Stuff by me.</p>
+                  <div class="d-flex flex-wrap gap-2">
+                    <a href="./pages/projects/projects.html" class="btn btn-sm y2k-btn y2k-btn-dark fw-bold small">Case Studies →</a>
+                    <a href="./pages/profile/biography.html" class="btn btn-sm y2k-btn y2k-btn-muted fw-bold small">About Me</a>
+                  </div>
+                </div>
+
+                <!-- 2 x 2 Responsive Grid
+                Tags: <div> (layout container), <p> (body paragraph).
+                Classes: .row (horizontal grid row), .g-0 (removes grid gutters), .border (outer border),
+                .border-2 (2px border width), .border-dark (dark border color), .bg-white (white background),
+                .mt-4 (large top margin), .col-12 (full width on small screens), .col-sm-6 (half width on small screens and up),
+                .stats-grid-cell (grid cell with divider borders), .font-display (italic Cormorant Garamond font),
+                .h4 (medium heading scale), .fw-bold (bold font weight), .tabular-nums (aligns numbers vertically),
+                .mb-1 (tiny bottom margin), .small (compact secondary text), .fw-semibold (semi-bold font weight). -->
+                <div class="row g-0 border border-2 border-dark bg-white mt-4">
+                  <div class="col-12 col-sm-6 stats-grid-cell">
+                    <p class="font-display h4 fw-bold tabular-nums mb-1">24 Years</p>
+                    <p class="small fw-semibold mb-1">Of Breathing Oxygen</p>
+                  </div>
+                  <div class="col-12 col-sm-6 stats-grid-cell">
+                    <p class="font-display h4 fw-bold tabular-nums mb-1">34</p>
+                    <p class="small fw-semibold mb-1">Hours in GTA6 (so far)</p>
+                  </div>
+                  <div class="col-12 col-sm-6 stats-grid-cell">
+                    <p class="font-display h4 fw-bold tabular-nums mb-1">99.4%</p>
+                    <p class="small fw-semibold mb-1">of 5'10'' tall</p>
+                  </div>
+                  <div class="col-12 col-sm-6 stats-grid-cell">
+                    <p class="font-display h4 fw-bold tabular-nums mb-1">6</p>
+                    <p class="small fw-semibold mb-1">Hot Dogs A Day</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Featured works carousel
+            Tags: <section> (content window), <div> (layout container), <span> (styling hook), <input> (form or toggle input),
+            <a> (hyperlink), <figure> (media wrapper), <img> (embedded image), <p> (body paragraph), <strong> (emphasized text),
+            <h3> (sub-heading).
+            Classes: .card (panel container), .y2k-window (bordered window frame with shadow), .card-header (top card titlebar),
+            .y2k-titlebar-dark (secondary card titlebar), .font-display (italic Cormorant Garamond font),
+            .fw-bold (bold font weight), .card-body (padded main card content), .carousel (carousel container),
+            .css-carousel (CSS-only carousel layout), .carousel-radio (hidden carousel slide toggle),
+            .carousel-radio-1 (radio input for slide 1), .visually-hidden (hides element visually while keeping it accessible),
+            .carousel-radio-2 (radio input for slide 2), .carousel-radio-3 (radio input for slide 3),
+            .carousel-inner (wrapper for carousel slides), .carousel-item (individual slide),
+            .carousel-slide-1 (panel for slide 1), .row (horizontal grid row), .g-4 (large grid gutter spacing),
+            .align-items-start (aligns items to the top), .col-12 (full width on small screens),
+            .col-md-6 (half width on tablet and up), .d-block (full-width block element), .ratio (aspect-ratio container),
+            .ratio-16x9 (locks container to 16:9 ratio), .y2k-media-frame (bordered media container),
+            .m-0 (removes outer margin), .y2k-img-mono (cropped monochrome image), .d-flex (enables Flexbox layout),
+            .flex-column (stacks flex items vertically), .justify-content-between (spaces items to opposite edges),
+            .font-mono (JetBrains Mono font), .small (compact secondary text), .text-muted-mono (muted secondary text),
+            .mb-1 (tiny bottom margin), .text-dark (dark text), .tabular-nums (aligns numbers vertically),
+            .h4 (medium heading scale), .mb-2 (small bottom margin), .mb-3 (medium bottom margin),
+            .flex-wrap (allows flex items to wrap onto new lines), .gap-2 (compact flex gap), .pt-2 (small top padding),
+            .border-top (top divider border), .border-secondary-subtle (subtle gray divider border), .btn (base button styling),
+            .btn-sm (compact button size), .y2k-btn (monochrome Y2K button), .y2k-btn-dark (solid dark button variant),
+            .y2k-btn-muted (light gray button variant), .carousel-slide-2 (panel for slide 2),
+            .carousel-slide-3 (panel for slide 3). -->
+            <section id="featured-works" class="card y2k-window">
+              <div class="card-header y2k-titlebar-dark">
+                <span class="font-display fw-bold">Stuff I Did</span>
+              </div>
+              <div class="card-body">
+                <div class="carousel css-carousel" role="region" aria-roledescription="carousel" aria-label="Featured Case Studies Carousel">
+                  <input type="radio" name="home-carousel" id="home-slide-1" class="carousel-radio carousel-radio-1 visually-hidden" checked />
+                  <input type="radio" name="home-carousel" id="home-slide-2" class="carousel-radio carousel-radio-2 visually-hidden" />
+                  <input type="radio" name="home-carousel" id="home-slide-3" class="carousel-radio carousel-radio-3 visually-hidden" />
+                  <div class="carousel-inner">
+                    <div class="carousel-item carousel-slide-1">
+                      <div class="row g-4 align-items-start">
+                        <div class="col-12 col-md-6">
+                          <a href="#modal-case-1" aria-label="Inspect Weenie" class="d-block">
+                            <figure class="ratio ratio-16x9 y2k-media-frame m-0">
+                              <img src="./assets/images/weenie.jpg" alt="Default Weenie" referrerpolicy="no-referrer" class="y2k-img-mono" />
+                            </figure>
+                          </a>
+                        </div>
+                        <div class="col-12 col-md-6 d-flex flex-column justify-content-between">
+                          <div>
+                            <p class="font-mono small text-muted-mono mb-1">
+                              <strong class="text-dark">Case Study One</strong> · <span class="tabular-nums">2024 – 2025</span>
+                            </p>
+                            <h3 class="h4 fw-bold mb-2">Default Weenie</h3>
+                            <p class="mb-3">Default Hot Dog Weenie with Stadium Mustard.</p>
+                            <p class="small text-muted-mono mb-3">
+                              <strong class="text-dark">Client:</strong> Me · <strong class="text-dark">Role:</strong> Architect
+                            </p>
+                          </div>
+                          <div class="d-flex flex-wrap gap-2 pt-2 border-top border-secondary-subtle">
+                            <a href="./pages/projects/case-study-one.html" class="btn btn-sm y2k-btn y2k-btn-dark fw-bold small">Open Case Study One →</a>
+                            <a href="#modal-case-1" class="btn btn-sm y2k-btn y2k-btn-muted fw-bold small">Zoom In</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="carousel-item carousel-slide-2">
+                      <div class="row g-4 align-items-start">
+                        <div class="col-12 col-md-6">
+                          <a href="#modal-case-2" aria-label="Jellyweenie" class="d-block">
+                            <figure class="ratio ratio-16x9 y2k-media-frame m-0">
+                              <img src="./assets/images/jellyweenie.jpg" alt="Jelly Weenie" referrerpolicy="no-referrer" class="y2k-img-mono" />
+                            </figure>
+                          </a>
+                        </div>
+                        <div class="col-12 col-md-6 d-flex flex-column justify-content-between">
+                          <div>
+                            <p class="font-mono small text-muted-mono mb-1">
+                              <strong class="text-dark">Case Study Two</strong> · <span class="tabular-nums">2021 – 2022</span>
+                            </p>
+                            <h3 class="h4 fw-bold mb-2">Jelly Weenie</h3>
+                            <p class="mb-3">Hot Dog With Strawberry Jelly.</p>
+                            <p class="small text-muted-mono mb-3">
+                              <strong class="text-dark">Client:</strong> Me · <strong class="text-dark">Role:</strong> Architect
+                            </p>
+                          </div>
+                          <div class="d-flex flex-wrap gap-2 pt-2 border-top border-secondary-subtle">
+                            <a href="./pages/projects/case-study-two.html" class="btn btn-sm y2k-btn y2k-btn-dark fw-bold small">Open Case Study Two →</a>
+                            <a href="#modal-case-2" class="btn btn-sm y2k-btn y2k-btn-muted fw-bold small">Zoom In</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="carousel-item carousel-slide-3">
+                      <div class="row g-4 align-items-start">
+                        <div class="col-12 col-md-6">
+                          <a href="#modal-case-3" aria-label="Twinkieweenie" class="d-block">
+                            <figure class="ratio ratio-16x9 y2k-media-frame m-0">
+                              <img src="./assets/images/tws.jpg" alt="Twinkie Weenie Sandwich" referrerpolicy="no-referrer" class="y2k-img-mono" />
+                            </figure>
+                          </a>
+                        </div>
+                        <div class="col-12 col-md-6 d-flex flex-column justify-content-between">
+                          <div>
+                            <p class="font-mono small text-muted-mono mb-1">
+                              <strong class="text-dark">Case Study Three</strong> · <span class="tabular-nums">2019 – 2020</span>
+                            </p>
+                            <h3 class="h4 fw-bold mb-2">Twinkie Weenie</h3>
+                            <p class="mb-3">A Twinkie Wiener Sandwich.</p>
+                            <p class="small text-muted-mono mb-3">
+                              <strong class="text-dark">Client:</strong> Me · <strong class="text-dark">Role:</strong> Destroyer of Worlds
+                            </p>
+                          </div>
+                          <div class="d-flex flex-wrap gap-2 pt-2 border-top border-secondary-subtle">
+                            <a href="./pages/projects/case-study-three.html" class="btn btn-sm y2k-btn y2k-btn-dark fw-bold small">Open Case Study Three →</a>
+                            <a href="#modal-case-3" class="btn btn-sm y2k-btn y2k-btn-muted fw-bold small">Zoom In</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Clickable carousel footer
+                  Tags: <div> (layout container), <label> (accessible input label), <span> (styling hook).
+                  Classes: .carousel-footer (bottom bar with slide indicators and Prev/Next buttons),
+                  .d-flex (enables Flexbox layout), .flex-wrap (allows flex items to wrap onto new lines),
+                  .align-items-center (vertically centers items), .justify-content-between (spaces items to opposite edges),
+                  .gap-3 (medium flex gap), .border-top (top divider border),
+                  .border-secondary-subtle (subtle gray divider border), .mt-4 (large top margin), .pt-3 (medium top padding),
+                  .carousel-indicators (row of slide indicators), .carousel-indicator-label (clickable slide bar),
+                  .ind-1 (indicator for slide 1), .ind-2 (indicator for slide 2), .ind-3 (indicator for slide 3),
+                  .carousel-nav-group (slide counter and Prev/Next buttons), .nav-for-1 (navigation controls for slide 1),
+                  .font-mono (JetBrains Mono font), .small (compact secondary text), .text-muted-mono (muted secondary text),
+                  .tabular-nums (aligns numbers vertically), .btn (base button styling), .btn-sm (compact button size),
+                  .y2k-btn (monochrome Y2K button), .y2k-btn-light (white button variant), .fw-bold (bold font weight),
+                  .nav-for-2 (navigation controls for slide 2), .nav-for-3 (navigation controls for slide 3). -->
+                  <div class="carousel-footer d-flex flex-wrap align-items-center justify-content-between gap-3 border-top border-secondary-subtle mt-4 pt-3">
+                    <div class="carousel-indicators">
+                      <label for="home-slide-1" class="carousel-indicator-label ind-1" aria-label="Show Case Study One"></label>
+                      <label for="home-slide-2" class="carousel-indicator-label ind-2" aria-label="Show Case Study Two"></label>
+                      <label for="home-slide-3" class="carousel-indicator-label ind-3" aria-label="Show Case Study Three"></label>
+                    </div>
+
+                    <div class="carousel-nav-group nav-for-1">
+                      <span class="font-mono small text-muted-mono tabular-nums">1 / 3</span>
+                      <label for="home-slide-3" class="btn btn-sm y2k-btn y2k-btn-light fw-bold small">← Prev</label>
+                      <label for="home-slide-2" class="btn btn-sm y2k-btn y2k-btn-light fw-bold small">Next →</label>
+                    </div>
+                    <div class="carousel-nav-group nav-for-2">
+                      <span class="font-mono small text-muted-mono tabular-nums">2 / 3</span>
+                      <label for="home-slide-1" class="btn btn-sm y2k-btn y2k-btn-light fw-bold small">← Prev</label>
+                      <label for="home-slide-3" class="btn btn-sm y2k-btn y2k-btn-light fw-bold small">Next →</label>
+                    </div>
+                    <div class="carousel-nav-group nav-for-3">
+                      <span class="font-mono small text-muted-mono tabular-nums">3 / 3</span>
+                      <label for="home-slide-2" class="btn btn-sm y2k-btn y2k-btn-light fw-bold small">← Prev</label>
+                      <label for="home-slide-1" class="btn btn-sm y2k-btn y2k-btn-light fw-bold small">Next →</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Honors & Achievements
+            Tags: <section> (content window), <div> (layout container), <span> (styling hook),
+            <ul> (navigation or content list), <li> (list item), <h3> (sub-heading), <p> (body paragraph).
+            Classes: .card (panel container), .y2k-window (bordered window frame with shadow), .card-header (top card titlebar),
+            .y2k-titlebar-dark (secondary card titlebar), .font-display (italic Cormorant Garamond font),
+            .fw-bold (bold font weight), .list-group (vertical bordered list), .list-group-flush (removes outer list borders),
+            .list-group-item (padded list row), .row (horizontal grid row), .g-3 (medium grid gutter spacing),
+            .col-12 (full width on small screens), .col-md-3 (quarter width on tablet and up), .font-mono (JetBrains Mono font),
+            .small (compact secondary text), .tabular-nums (aligns numbers vertically),
+            .col-md-9 (three-quarters width on tablet and up), .h5 (small heading scale), .mb-1 (tiny bottom margin),
+            .text-muted-mono (muted secondary text), .mb-0 (removes bottom margin). -->
+            <section class="card y2k-window">
+              <div class="card-header y2k-titlebar-dark">
+                <span class="font-display fw-bold">Honors &amp; Achievements</span>
+              </div>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                  <div class="row g-3">
+                    <div class="col-12 col-md-3"><span class="font-mono small fw-bold tabular-nums">2025</span></div>
+                    <div class="col-12 col-md-9">
+                      <h3 class="h5 fw-bold mb-1">Management Award: Best Event Coordinator of the Year</h3>
+                      <p class="small text-muted-mono mb-1">Wizard Alliances · Management</p>
+                      <p class="small mb-0">The clear star that is yesterday visits Japan in the winter.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="list-group-item">
+                  <div class="row g-3">
+                    <div class="col-12 col-md-3"><span class="font-mono small fw-bold tabular-nums">2024</span></div>
+                    <div class="col-12 col-md-9">
+                      <h3 class="h5 fw-bold mb-1">Z-1 Grand Prix Finalist — Staring At People</h3>
+                      <p class="small text-muted-mono mb-1">Zen Masters of Winnipeg · Inspiration</p>
+                      <p class="small mb-0">A passionate evening lies ahead, what with the future yet to come.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="list-group-item">
+                  <div class="row g-3">
+                    <div class="col-12 col-md-3"><span class="font-mono small fw-bold tabular-nums">2021</span></div>
+                    <div class="col-12 col-md-9">
+                      <h3 class="h5 fw-bold mb-1">Random Name Company · Work</h3>
+                      <p class="small text-muted-mono mb-1">What An Award: Lifetime Achievement</p>
+                      <p class="small mb-0">A small team sketches a cleaner workflow inside the lab.</p>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+    
+    <!-- CSS Modals
+    Tags: <div> (layout container), <h2> (section heading), <img> (embedded image), <p> (body paragraph),
+    <strong> (emphasized text), <a> (hyperlink).
+    Classes: .y2k-css-modal (overlay modal shown via CSS :target), .modal-dialog (centered modal wrapper),
+    .modal-xl (extra-large modal width), .modal-content (modal window surface), .y2k-window (bordered window frame with shadow),
+    .modal-header (top modal titlebar), .y2k-titlebar (primary card titlebar), .modal-title (modal heading),
+    .h5 (small heading scale), .fw-bold (bold font weight), .text-white (white text), .mb-0 (removes bottom margin),
+    .modal-body (main modal content area), .bg-dark (dark background), .ratio (aspect-ratio container),
+    .ratio-16x9 (locks container to 16:9 ratio), .y2k-img-mono-contain (uncropped monochrome image),
+    .modal-footer (bottom modal action bar), .bg-white (white background), .border-top (top divider border),
+    .border-dark (dark border color), .small (compact secondary text), .flex-grow-1 (expands element to fill remaining space),
+    .d-flex (enables Flexbox layout), .flex-wrap (allows flex items to wrap onto new lines),
+    .align-items-center (vertically centers items), .gap-2 (compact flex gap), .btn (base button styling),
+    .btn-sm (compact button size), .y2k-btn (monochrome Y2K button), .y2k-btn-dark (solid dark button variant),
+    .y2k-btn-light (white button variant). -->
+    <div id="modal-case-1" class="y2k-css-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-case-1">
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content y2k-window">
+          <div class="modal-header y2k-titlebar">
+            <h2 id="modal-title-case-1" class="modal-title h5 fw-bold text-white mb-0">Default Weenie (2024 – 2025)</h2>
+          </div>
+          <div class="modal-body bg-dark">
+            <div class="ratio ratio-16x9">
+              <img src="./assets/images/weenie.jpg" alt="Hot Dog Weenie" referrerpolicy="no-referrer" class="y2k-img-mono-contain" />
+            </div>
+          </div>
+          <div class="modal-footer bg-white border-top border-dark">
+            <p class="small mb-0 flex-grow-1"><strong>Case Study One</strong> · Thanks for dogs.</p>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <a href="./pages/projects/case-study-one.html" class="btn btn-sm y2k-btn y2k-btn-dark fw-bold small">Read Case Study →</a>
+              <a href="#featured-works" class="btn btn-sm y2k-btn y2k-btn-light fw-bold small">Close</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="modal-case-2" class="y2k-css-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-case-2">
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content y2k-window">
+          <div class="modal-header y2k-titlebar">
+            <h2 id="modal-title-case-2" class="modal-title h5 fw-bold text-white mb-0">Jelly Weenie (2021 – 2022)</h2>
+          </div>
+          <div class="modal-body bg-dark">
+            <div class="ratio ratio-16x9">
+              <img src="./assets/images/jellyweenie.jpg" alt="Jelly Weenie" referrerpolicy="no-referrer" class="y2k-img-mono-contain" />
+            </div>
+          </div>
+          <div class="modal-footer bg-white border-top border-dark">
+            <p class="small mb-0 flex-grow-1"><strong>Case Study Two</strong> · my greatest achievement.</p>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <a href="./pages/projects/case-study-two.html" class="btn btn-sm y2k-btn y2k-btn-dark fw-bold small">Read Case Study →</a>
+              <a href="#featured-works" class="btn btn-sm y2k-btn y2k-btn-light fw-bold small">Close</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="modal-case-3" class="y2k-css-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-case-3">
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content y2k-window">
+          <div class="modal-header y2k-titlebar">
+            <h2 id="modal-title-case-3" class="modal-title h5 fw-bold text-white mb-0">Twinkie Weenie (2019 – 2020)</h2>
+          </div>
+          <div class="modal-body bg-dark">
+            <div class="ratio ratio-16x9">
+              <img src="./assets/images/tws.jpg" alt="Twnkie Wiener Sandwich." referrerpolicy="no-referrer" class="y2k-img-mono-contain" />
+            </div>
+          </div>
+          <div class="modal-footer bg-white border-top border-dark">
+            <p class="small mb-0 flex-grow-1"><strong>Case Study Three</strong> · Be provocative be organized be provocative be organized.</p>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <a href="./pages/projects/case-study-three.html" class="btn btn-sm y2k-btn y2k-btn-dark fw-bold small">Read Case Study →</a>
+              <a href="#featured-works" class="btn btn-sm y2k-btn y2k-btn-light fw-bold small">Close</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+   	</body>
+</html>
